@@ -1,0 +1,39 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo" aria-hidden="true"></div>
+      <h1>Portal de Solicitudes</h1>
+      <p>Autorización de solicitudes de empleados</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        NIT empresa
+        <input type="text" formControlName="companyNit" autocomplete="organization" />
+      </label>
+
+      <label>
+        Usuario
+        <input type="text" formControlName="username" autocomplete="username" />
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" formControlName="password" autocomplete="current-password" />
+      </label>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+      <div class="links">
+        <a routerLink="/register">Registrarse</a>
+        <a routerLink="/recover-password">Recuperar contraseña</a>
+      </div>
+    </form>
+  </div>
+</div>

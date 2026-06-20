@@ -1,0 +1,64 @@
+<section class="panel">
+  <header class="panel-header">
+    <h1>Solicitudes</h1>
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab() === 'pendiente'"
+        (click)="setTab('pendiente')"
+      >
+        Pendientes
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab() === 'procesados'"
+        (click)="setTab('procesados')"
+      >
+        Procesadas
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="status">Cargando solicitudes...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (items().length === 0) {
+    <p class="status">No hay solicitudes en esta bandeja.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Empleado</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>{{ item.id }}</td>
+              <td>{{ item.employeeName }}</td>
+              <td>{{ item.requestType }}</td>
+              <td>
+                <span class="badge" [class.badge-pending]="item.status === 'pendiente'">
+                  {{ item.status }}
+                </span>
+              </td>
+              <td>{{ item.registeredAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <a [routerLink]="['/requests', item.id]" class="link-btn">Ver</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

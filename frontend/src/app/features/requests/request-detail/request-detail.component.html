@@ -1,0 +1,158 @@
+<section class="panel">
+  <p class="back"><a routerLink="/requests">← Volver al listado</a></p>
+
+  @if (loading()) {
+    <p class="status">Cargando solicitud...</p>
+  } @else if (error() && !detail()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (detail()) {
+    <header class="header">
+      <div>
+        <h1>Solicitud #{{ detail()!.id }}</h1>
+        <p class="subtitle">{{ detail()!.requestType }} · {{ detail()!.employeeFullName }}</p>
+      </div>
+      <span class="badge" [class.badge-pending]="detail()!.status === 'pendiente'">{{ detail()!.status }}</span>
+    </header>
+
+    <dl class="details">
+      <div><dt>Fecha registro</dt><dd>{{ detail()!.registeredAt | date: 'dd/MM/yyyy HH:mm' }}</dd></div>
+      @if (detail()!.description) {
+        <div><dt>Descripción</dt><dd>{{ detail()!.description }}</dd></div>
+      }
+      @if (detail()!.requestReason) {
+        <div><dt>Motivo</dt><dd>{{ detail()!.requestReason }}</dd></div>
+      }
+      @if (detail()!.managerComment) {
+        <div><dt>Comentario jefe</dt><dd>{{ detail()!.managerComment }}</dd></div>
+      }
+    </dl>
+
+    @if (isPending()) {
+      <form [formGroup]="form" (ngSubmit)="submit()" class="decision-form">
+        <h2>Decisión</h2>
+
+        <div class="decision-options">
+          <label class="radio">
+            <input type="radio" formControlName="decision" value="aprobado" />
+            Aprobar
+          </label>
+          <label class="radio">
+            <input type="radio" formControlName="decision" value="negado" />
+            Negar
+          </label>
+        </div>
+
+        <label>
+          Comentario
+          <textarea formControlName="comment" rows="3"></textarea>
+        </label>
+
+        @if (form.controls.decision.value === 'aprobado') {
+          @switch (requestType()) {
+            @case ('permisos') {
+              <label>
+                Horas
+                <input type="number" formControlName="hours" min="0" step="0.5" />
+              </label>
+              @if (absenceTypes().length) {
+                <label>
+                  Tipo de ausencia
+                  <select formControlName="absenceTypeId">
+                    <option [ngValue]="null">Seleccione...</option>
+                    @for (type of absenceTypes(); track type.id) {
+                      <option [ngValue]="type.id">{{ type.description }}</option>
+                    }
+                  </select>
+                </label>
+              }
+            }
+            @case ('auxilios') {
+              <label>
+                Horas
+                <input type="number" formControlName="hours" min="0" step="0.5" />
+              </label>
+              <label>
+                Id concepto nómina
+                <input type="number" formControlName="payrollConceptId" min="1" />
+              </label>
+            }
+            @case ('licencias') {
+              <label>
+                Id concepto nómina
+                <input type="number" formControlName="payrollConceptId" min="1" />
+              </label>
+              <label>
+                Fecha inicial
+                <input type="date" formControlName="startDate" />
+              </label>
+              <label>
+                Días
+                <input type="number" formControlName="days" min="1" />
+              </label>
+            }
+            @case ('prestamos') {
+              <label>
+                Id concepto nómina
+                <input type="number" formControlName="payrollConceptId" min="1" />
+              </label>
+              <label>
+                Fecha inicial
+                <input type="date" formControlName="startDate" />
+              </label>
+              <label>
+                Capital
+                <input type="number" formControlName="capital" min="1" />
+              </label>
+              <label>
+                Plazo
+                <input type="number" formControlName="term" min="1" />
+              </label>
+              <label>
+                Tasa
+                <input type="number" formControlName="rate" min="1" />
+              </label>
+              <label>
+                Cuota
+                <input type="number" formControlName="installment" min="1" />
+              </label>
+            }
+            @case ('cesantias') {
+              <label>
+                Tipo de cesantía
+                <select formControlName="severanceType">
+                  <option [ngValue]="null">Seleccione...</option>
+                  <option [ngValue]="1">Retiro parcial (fecha)</option>
+                  <option [ngValue]="2">Retiro parcial (valor)</option>
+                </select>
+              </label>
+              @if (form.controls.severanceType.value === 1) {
+                <label>
+                  Fecha inicial
+                  <input type="date" formControlName="startDate" />
+                </label>
+              }
+              @if (form.controls.severanceType.value === 2) {
+                <label>
+                  Valor
+                  <input type="number" formControlName="severanceValue" min="1" />
+                </label>
+              }
+            }
+          }
+        }
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        @if (success()) {
+          <p class="success">{{ success() }}</p>
+        }
+
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Guardando...' : 'Registrar decisión' }}
+        </button>
+      </form>
+    }
+  }
+</section>

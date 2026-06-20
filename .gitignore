@@ -1,0 +1,24 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.*~
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/npm-debug.log
+frontend/yarn-error.log
+
+# Local secrets
+.env
+.env.*
+!.env.example
+secrets.json

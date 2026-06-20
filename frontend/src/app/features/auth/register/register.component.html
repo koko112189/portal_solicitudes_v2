@@ -1,0 +1,49 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo" aria-hidden="true"></div>
+      <h1>Registro de autorizador</h1>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        NIT empresa
+        <input type="text" formControlName="companyNit" />
+      </label>
+
+      <label>
+        Cédula
+        <input type="text" formControlName="identification" />
+      </label>
+
+      <label>
+        Usuario
+        <input type="text" formControlName="username" />
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" formControlName="password" autocomplete="new-password" />
+      </label>
+
+      <label>
+        Confirmar contraseña
+        <input type="password" formControlName="confirmPassword" autocomplete="new-password" />
+      </label>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      @if (success()) {
+        <p class="success">{{ success() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Registrando...' : 'Registrarse' }}
+      </button>
+
+      <p class="back-link"><a routerLink="/login">Volver al inicio de sesión</a></p>
+    </form>
+  </div>
+</div>

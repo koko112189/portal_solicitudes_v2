@@ -1,0 +1,32 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true"></div>
+      <p class="brand-title">Portal Solicitudes</p>
+    </div>
+
+    <div class="user-card">
+      <p class="welcome">Bienvenido</p>
+      <p class="user-name">{{ user()?.displayName }}</p>
+      @if (user()?.position) {
+        <p class="user-meta">{{ user()?.position }}</p>
+      }
+      <p class="user-meta">NIT {{ user()?.companyNit }}</p>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/requests" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }" class="menu-item">
+        Solicitudes
+      </a>
+      <a routerLink="/change-password" routerLinkActive="active" class="menu-item">
+        Cambiar contraseña
+      </a>
+    </nav>
+
+    <button type="button" class="logout-btn" (click)="logout()">Cerrar sesión</button>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

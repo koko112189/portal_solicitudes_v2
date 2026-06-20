@@ -1,0 +1,102 @@
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #5f5f5f 0%, #4a4a4a 100%);
+  color: #f3f3f3;
+  padding: 1.25rem 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brand {
+  text-align: center;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.brand-logo {
+  height: 64px;
+  background: url('/favicon.ico') center/contain no-repeat;
+}
+
+.brand-title {
+  margin: 0.5rem 0 0;
+  color: #333;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.user-card {
+  padding: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome,
+.user-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.user-name {
+  margin: 0.25rem 0;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.menu-item {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: 5px;
+  color: #cecaca;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.logout-btn {
+  margin-top: auto;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.7rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

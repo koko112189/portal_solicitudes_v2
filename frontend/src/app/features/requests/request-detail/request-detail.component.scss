@@ -1,0 +1,144 @@
+.panel {
+  background: #fff;
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.back {
+  margin: 0 0 1rem;
+}
+
+.back a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: #666;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 3px;
+  background: #e0e0e0;
+  text-transform: capitalize;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.5rem;
+}
+
+dt {
+  font-weight: 700;
+  color: #555;
+}
+
+dd {
+  margin: 0;
+}
+
+.decision-form {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 480px;
+}
+
+.decision-form h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.decision-options {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 0.6rem 0.75rem;
+}
+
+button {
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.7rem 1.25rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.status {
+  margin: 0;
+  color: #666;
+}
+
+.error {
+  margin: 0;
+  color: #c0392b;
+}
+
+.success {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .details div {
+    grid-template-columns: 1fr;
+  }
+}
